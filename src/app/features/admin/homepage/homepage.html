@@ -1,0 +1,496 @@
+<div class="homepage-page">
+
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">WEBSITE MANAGEMENT</span>
+      <h1>Homepage <span>Management</span></h1>
+      <p>Manage and customize your restaurant homepage.</p>
+    </div>
+
+  </div>
+
+  @if (successMessage) {
+    <div class="success-alert">{{ successMessage }}</div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-alert">{{ errorMessage }}</div>
+  }
+
+  @if (isLoading) {
+    <div class="loading-state">Loading homepage settings...</div>
+  } @else {
+
+    <div class="homepage-workspace">
+
+      <aside class="homepage-tabs">
+        <span class="tabs-heading">HOMEPAGE SECTIONS</span>
+
+        <button [class.active]="activeTab === 'hero'" (click)="selectTab('hero')">
+          <span>✦</span> Hero Section
+        </button>
+
+        <button [class.active]="activeTab === 'marquee'" (click)="selectTab('marquee')">
+          <span>〰</span> Marquee
+        </button>
+
+        <button [class.active]="activeTab === 'categories'" (click)="selectTab('categories')">
+          <span>▦</span> Categories
+        </button>
+
+        <button [class.active]="activeTab === 'about'" (click)="selectTab('about')">
+          <span>◈</span> About Section
+        </button>
+
+        <button [class.active]="activeTab === 'featured'" (click)="selectTab('featured')">
+          <span>★</span> Featured Products
+        </button>
+
+        <button [class.active]="activeTab === 'whyChoose'" (click)="selectTab('whyChoose')">
+          <span>♡</span> Why Choose Us
+        </button>
+
+        <button [class.active]="activeTab === 'specialOffer'" (click)="selectTab('specialOffer')">
+          <span>%</span> Special Offer
+        </button>
+
+        <button [class.active]="activeTab === 'reviews'" (click)="selectTab('reviews')">
+          <span>☆</span> Reviews
+        </button>
+
+        <button [class.active]="activeTab === 'cta'" (click)="selectTab('cta')">
+          <span>↗</span> Call To Action
+        </button>
+      </aside>
+
+      <main class="homepage-editor">
+
+        <!-- HERO -->
+        @if (activeTab === 'hero') {
+          <div class="editor-heading">
+            <div>
+              <h2>Hero Section</h2>
+              <p>Customize the first section visitors see.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Badge Text</label>
+            <input [(ngModel)]="settings.hero.badge">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Main Title</label>
+              <input [(ngModel)]="settings.hero.title">
+            </div>
+
+            <div class="form-group">
+              <label>Highlighted Title</label>
+              <input [(ngModel)]="settings.hero.highlight">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea rows="4" [(ngModel)]="settings.hero.description"></textarea>
+          </div>
+
+          <div class="image-upload-field">
+  <label>Hero Image</label>  <label class="upload-btn">
+    <input
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+      (change)="onImageSelected($event, 'hero')"
+      [disabled]="isUploadingImage"
+      hidden>
+    {{ isUploadingImage ? 'Uploading Image...' : 'Choose Image' }}
+  </label>  @if (imageUploadMessage) {
+<p class="upload-success">{{ imageUploadMessage }}</p>
+}
+
+  @if (settings.hero.imageUrl) {
+<img class="image-preview" [src]="settings.hero.imageUrl" alt="Hero preview">
+}
+</div>
+
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Primary Button</label>
+              <input [(ngModel)]="settings.hero.primaryButtonText">
+            </div>
+
+            <div class="form-group">
+              <label>Secondary Button</label>
+              <input [(ngModel)]="settings.hero.secondaryButtonText">
+            </div>
+          </div>
+        }
+
+        <!-- MARQUEE -->
+        @if (activeTab === 'marquee') {
+          <div class="editor-heading">
+            <div>
+              <h2>Marquee Section</h2>
+              <p>Manage the animated text between homepage sections.</p>
+            </div>
+          </div>
+
+          <label class="visibility-control">
+            <input type="checkbox" [(ngModel)]="settings.marquee.isVisible">
+            <span>Show Marquee Section</span>
+          </label>
+
+          <div class="form-group">
+            <label>Marquee Items</label>
+
+            @for (item of settings.marquee.items; track $index) {
+              <input
+                class="repeated-input"
+                [(ngModel)]="settings.marquee.items[$index]">
+            }
+          </div>
+
+          <button class="reset-btn" (click)="settings.marquee.items.push('NEW TEXT')">
+            + Add Text
+          </button>
+        }
+
+        <!-- CATEGORIES -->
+        @if (activeTab === 'categories') {
+          <div class="editor-heading">
+            <div>
+              <h2>Food Categories</h2>
+              <p>Customize the category section heading.</p>
+            </div>
+          </div>
+
+          <label class="visibility-control">
+            <input type="checkbox" [(ngModel)]="settings.categories.isVisible">
+            <span>Show Categories Section</span>
+          </label>
+
+          <div class="form-group">
+            <label>Eyebrow</label>
+            <input [(ngModel)]="settings.categories.eyebrow">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Main Title</label>
+              <input [(ngModel)]="settings.categories.title">
+            </div>
+
+            <div class="form-group">
+              <label>Highlighted Title</label>
+              <input [(ngModel)]="settings.categories.highlight">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea rows="3" [(ngModel)]="settings.categories.description"></textarea>
+          </div>
+
+          <p class="editor-note">
+            Category cards will be connected to your Firestore categories.
+          </p>
+
+          <div class="products-selection">
+  <h3>Select Visible Categories</h3>
+
+  @for (category of availableCategories; track category.id) {
+    <label class="product-option">
+      <input
+        type="checkbox"
+        [checked]="settings.categories.visibleCategoryIds.includes(category.id.trim())"
+        (change)="toggleCategory(category.id)">
+
+      <span>
+        <strong>{{ category.name }}</strong>
+        <small>{{ category.isActive ? 'Active' : 'Inactive' }}</small>
+      </span>
+    </label>
+  } @empty {
+    <p>No categories found.</p>
+  }
+</div>
+        }
+
+        <!-- ABOUT -->
+        @if (activeTab === 'about') {
+          <div class="editor-heading">
+            <div>
+              <h2>About Section</h2>
+              <p>Tell visitors more about BUNORA.</p>
+            </div>
+          </div>
+
+          <label class="visibility-control">
+            <input type="checkbox" [(ngModel)]="settings.about.isVisible">
+            <span>Show About Section</span>
+          </label>
+
+          <div class="form-group">
+            <label>Eyebrow</label>
+            <input [(ngModel)]="settings.about.eyebrow">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Main Title</label>
+              <input [(ngModel)]="settings.about.title">
+            </div>
+
+            <div class="form-group">
+              <label>Highlighted Title</label>
+              <input [(ngModel)]="settings.about.highlight">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea rows="4" [(ngModel)]="settings.about.description"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Button Text</label>
+            <input [(ngModel)]="settings.about.buttonText">
+          </div>
+        }
+
+        <!-- FEATURED PRODUCTS -->
+        @if (activeTab === 'featured') {
+          <div class="editor-heading">
+            <div>
+              <h2>Featured Products</h2>
+              <p>Choose which products appear in Our Favorites.</p>
+            </div>
+          </div>
+
+          <label class="visibility-control">
+            <input type="checkbox" [(ngModel)]="settings.featured.isVisible">
+            <span>Show Featured Products</span>
+          </label>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Eyebrow</label>
+              <input [(ngModel)]="settings.featured.eyebrow">
+            </div>
+
+            <div class="form-group">
+              <label>Main Title</label>
+              <input [(ngModel)]="settings.featured.title">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Highlighted Title</label>
+            <input [(ngModel)]="settings.featured.highlight">
+          </div>
+
+          <div class="form-group">
+            <label>Button Text</label>
+            <input [(ngModel)]="settings.featured.buttonText">
+          </div>
+
+          <div class="products-selection">
+            <h3>Select Featured Products</h3>
+
+            @for (product of products; track product.id) {
+              <label class="product-option">
+                <input
+                  type="checkbox"
+                  [checked]="settings.featured.productIds.includes(product.id)"
+                  (change)="toggleProduct(product.id)">
+
+                @if (product.imageUrl) {
+                  <img [src]="product.imageUrl" [alt]="product.name">
+                }
+
+                <span>
+                  <strong>{{ product.name }}</strong>
+                  <small>EGP {{ product.price }}</small>
+                </span>
+              </label>
+            } @empty {
+              <p>No products available.</p>
+            }
+          </div>
+        }
+
+        <!-- WHY CHOOSE US -->
+        @if (activeTab === 'whyChoose') {
+          <div class="editor-heading">
+            <div>
+              <h2>Why Choose BUNORA</h2>
+              <p>Customize your restaurant advantages.</p>
+            </div>
+          </div>
+
+          <label class="visibility-control">
+            <input type="checkbox" [(ngModel)]="settings.whyChoose.isVisible">
+            <span>Show Why Choose Us Section</span>
+          </label>
+
+          <div class="form-group">
+            <label>Eyebrow</label>
+            <input [(ngModel)]="settings.whyChoose.eyebrow">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Main Title</label>
+              <input [(ngModel)]="settings.whyChoose.title">
+            </div>
+
+            <div class="form-group">
+              <label>Highlighted Title</label>
+              <input [(ngModel)]="settings.whyChoose.highlight">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea rows="3" [(ngModel)]="settings.whyChoose.description"></textarea>
+          </div>
+
+          <div class="image-upload-field">
+  <label>Why Choose Us Image</label>  <label class="upload-btn">
+    <input
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+      (change)="onImageSelected($event, 'whyChoose')"
+      [disabled]="isUploadingImage"
+      hidden>
+    {{ isUploadingImage ? 'Uploading Image...' : 'Choose Image' }}
+  </label>  @if (imageUploadMessage) {
+<p class="upload-success">{{ imageUploadMessage }}</p>
+}
+
+  @if (settings.whyChoose.imageUrl) {
+<img class="image-preview" [src]="settings.whyChoose.imageUrl" alt="Why Choose Us preview">
+}
+</div>
+
+
+
+          <h3 class="subsection-title">Features</h3>
+
+          @for (feature of settings.whyChoose.features; track $index) {
+            <div class="feature-editor">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Icon</label>
+                  <input [(ngModel)]="feature.icon">
+                </div>
+
+                <div class="form-group">
+                  <label>Title</label>
+                  <input [(ngModel)]="feature.title">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Description</label>
+                <textarea rows="2" [(ngModel)]="feature.description"></textarea>
+              </div>
+
+              <button class="delete-text-btn" (click)="settings.whyChoose.features.splice($index, 1)">
+                Remove Feature
+              </button>
+            </div>
+          }
+
+          <button class="reset-btn" (click)="settings.whyChoose.features.push({icon: '✦', title: '', description: ''})">
+            + Add Feature
+          </button>
+        }
+
+        <!-- SPECIAL OFFER -->
+<div>
+  @if (activeTab === 'specialOffer') {
+    <div class="editor-heading">
+      <div>
+        <h2>Special Offer</h2>
+        <p>Manage the visibility of your promotional section.</p>
+      </div>
+    </div><label class="visibility-control">
+  <input type="checkbox" [(ngModel)]="settings.specialOffer.isVisible">
+  <span>Show Special Offer</span>
+</label>
+
+<p class="form-hint">
+  Manage offer details, products, prices and images from Offers Management.
+</p>
+
+
+  }
+</div>
+
+        <!-- REVIEWS -->
+        @if (activeTab === 'reviews') {
+          <div class="editor-heading">
+            <div>
+              <h2>Customer Reviews</h2>
+              <p>Control the visibility of customer reviews.</p>
+            </div>
+          </div>
+
+          <label class="visibility-control">
+            <input type="checkbox" [(ngModel)]="settings.reviews.isVisible">
+            <span>Show Customer Reviews Section</span>
+          </label>
+
+          <p class="editor-note">
+            Reviews are loaded from your existing reviews service.
+          </p>
+        }
+
+        <!-- CTA -->
+        @if (activeTab === 'cta') {
+          <div class="editor-heading">
+            <div>
+              <h2>Call To Action</h2>
+              <p>Customize the final homepage section.</p>
+            </div>
+          </div>
+
+          <label class="visibility-control">
+            <input type="checkbox" [(ngModel)]="settings.cta.isVisible">
+            <span>Show CTA Section</span>
+          </label>
+
+          <div class="form-group">
+            <label>Eyebrow</label>
+            <input [(ngModel)]="settings.cta.eyebrow">
+          </div>
+
+          <div class="form-group">
+            <label>Title</label>
+            <textarea rows="3" [(ngModel)]="settings.cta.title"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Button Text</label>
+            <input [(ngModel)]="settings.cta.buttonText">
+          </div>
+        }
+
+        <div class="editor-footer">
+          <span>Remember to save your changes.</span>
+          <div class="header-actions">
+            <button class="reset-btn" (click)="resetSettings()">
+         Reset Changes
+       </button>
+            <button class="save-btn" (click)="saveSettings()" [disabled]="isSaving || isUploadingImage">Save Changes</button>
+    </div>
+
+        </div>
+
+      </main>
+    </div>
+  }
+</div>

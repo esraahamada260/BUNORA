@@ -1,0 +1,363 @@
+<div class="offers-page">
+
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">STORE MANAGEMENT</span>
+      <h1>Offers <span>& Promotions</span></h1>
+      <p>Create and manage special offers for your customers.</p>
+    </div>
+
+    <button class="add-btn" type="button" (click)="openAddModal()">
+      <span>＋</span> Create New Offer
+    </button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon total-icon">%</div>
+      <div>
+        <p>Total Offers</p>
+        <h3>{{ offers.length }}</h3>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon active-icon">✓</div>
+      <div>
+        <p>Active Offers</p>
+        <h3>{{ activeOffersCount }}</h3>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon inactive-icon">◷</div>
+      <div>
+        <p>Inactive Offers</p>
+        <h3>{{ inactiveOffersCount }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Offers Table -->
+  <section class="offers-card">
+
+    <div class="section-header">
+      <div>
+        <h2>All Offers</h2>
+        <p>Manage your store promotions and discounts.</p>
+      </div>
+
+      <span class="offers-count">{{ filteredOffers.length }} Offers</span>
+    </div>
+
+    <div class="table-toolbar">
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="text"
+          placeholder="Search offers..."
+          [(ngModel)]="searchTerm"
+        >
+      </div>
+
+      <select [(ngModel)]="statusFilter">
+        <option value="all">All Status</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+      </select>
+
+    </div>
+
+    @if (isLoading) {
+      <div class="empty-state">
+        <div class="loading-spinner"></div>
+        <p>Loading offers...</p>
+      </div>
+    } @else if (filteredOffers.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">%</div>
+        <h3>No offers found</h3>
+        <p>Create your first offer to start promoting your products.</p>
+        <button class="add-btn" type="button" (click)="openAddModal()">
+          ＋ Create Offer
+        </button>
+      </div>
+    } @else {
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>OFFER</th>
+              <th>PRICING</th>
+              <th>DISCOUNT</th>
+              <th>PERIOD</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (offer of filteredOffers; track offer.id) {
+              <tr>
+
+                <td>
+                  <div class="offer-info">
+                    @if (offer.imageUrl) {
+                      <img [src]="offer.imageUrl" [alt]="offer.title">
+                    } @else {
+                      <div class="offer-placeholder">%</div>
+                    }
+
+                    <div>
+                      <strong>{{ offer.title }}</strong>
+                      <small>{{ offer.description }}</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td>
+                  <div class="pricing">
+                    <strong>{{ offer.discountPrice }} EGP</strong>
+                    <del>{{ offer.originalPrice }} EGP</del>
+                  </div>
+                </td>
+
+                <td>
+                  <span class="discount-badge">
+                    -{{ getDiscountPercentage(offer) }}%
+                  </span>
+                </td>
+
+                <td>
+                  <div class="period">
+                    <span>{{ offer.startDate }}</span>
+                    <small>to {{ offer.endDate }}</small>
+                  </div>
+                </td>
+
+                <td>
+                  <span
+                    class="status-badge"
+                    [class.active]="offer.isActive"
+                    [class.inactive]="!offer.isActive"
+                  >
+                    {{ offer.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+
+                <td>
+                  <div class="actions">
+                    <button
+                      type="button"
+                      class="action-btn edit-btn"
+                      title="Edit"
+                      (click)="openEditModal(offer)"
+                    >✎</button>
+
+                    <button
+                      type="button"
+                      class="action-btn toggle-btn"
+                      [title]="offer.isActive ? 'Deactivate' : 'Activate'"
+                      (click)="toggleStatus(offer)"
+                    >{{ offer.isActive ? '◉' : '○' }}</button>
+
+                    <button
+                      type="button"
+                      class="action-btn delete-btn"
+                      title="Delete"
+                      (click)="deleteOffer(offer)"
+                    >×</button>
+                  </div>
+                </td>
+
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+    }
+
+  </section>
+
+  <!-- Add / Edit Modal -->
+  @if (showModal) {
+    <div class="modal-overlay" (click)="closeModal()">
+
+      <div
+        class="offer-modal"
+        role="dialog"
+        aria-modal="true"
+        (click)="$event.stopPropagation()"
+      >
+
+        <div class="modal-header">
+          <div>
+            <span class="page-eyebrow">PROMOTION DETAILS</span>
+            <h2>{{ isEditing ? 'Edit Offer' : 'Create New Offer' }}</h2>
+            <p>Fill in the details of your special promotion.</p>
+          </div>
+
+          <button
+            type="button"
+            class="close-btn"
+            (click)="closeModal()"
+          >×</button>
+        </div>
+
+        <form (ngSubmit)="saveOffer()">
+          <div class="form-group">
+  <label for="productId">Select Product *</label>
+
+  <select
+    id="productId"
+    name="productId"
+    [(ngModel)]="form.productId"
+    (ngModelChange)="onProductSelected($event)"
+    required
+  >
+    <option value="" disabled>Select a product</option>
+
+    @for (product of products; track product.id) {
+      <option [value]="product.id">
+        {{ product.name }} - {{ product.price }} EGP
+      </option>
+    }
+  </select>
+
+  @if (products.length === 0) {
+    <small>No available products found.</small>
+  }
+</div>
+
+          <div class="form-group">
+            <label>Offer Title *</label>
+            <input
+              type="text"
+              name="title"
+              [(ngModel)]="form.title"
+              placeholder="e.g. Weekend Special"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label>Description *</label>
+            <textarea
+              name="description"
+              [(ngModel)]="form.description"
+              rows="3"
+              placeholder="Describe your offer..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Image URL</label>
+            <input
+              type="url"
+              name="imageUrl"
+              [(ngModel)]="form.imageUrl"
+              placeholder="https://example.com/image.jpg"
+            >
+
+            @if (form.imageUrl) {
+              <div class="image-preview">
+                <img [src]="form.imageUrl" alt="Offer preview">
+              </div>
+            }
+          </div>
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label>Original Price (EGP) *</label>
+              <input
+                type="number"
+                name="originalPrice"
+                [(ngModel)]="form.originalPrice"
+                min="0.01"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Discount Price (EGP) *</label>
+              <input
+                type="number"
+                name="discountPrice"
+                [(ngModel)]="form.discountPrice"
+                min="0.01"
+                required
+              >
+            </div>
+
+          </div>
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label>Start Date *</label>
+              <input
+                type="date"
+                name="startDate"
+                [(ngModel)]="form.startDate"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label>End Date *</label>
+              <input
+                type="date"
+                name="endDate"
+                [(ngModel)]="form.endDate"
+                required
+              >
+            </div>
+
+          </div>
+
+          <label class="active-toggle">
+            <input
+              type="checkbox"
+              name="isActive"
+              [(ngModel)]="form.isActive"
+            >
+            <span>
+              <strong>Active Offer</strong>
+              <small>Make this offer available for use.</small>
+            </span>
+          </label>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="cancel-btn"
+              (click)="closeModal()"
+              [disabled]="isSaving"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="save-btn"
+              [disabled]="isSaving"
+            >
+              {{ isSaving ? 'Saving...' : (isEditing ? 'Save Changes' : 'Create Offer') }}
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  }
+
+</div>

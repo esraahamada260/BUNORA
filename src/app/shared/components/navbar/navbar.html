@@ -1,0 +1,36 @@
+<nav class="navbar">
+  <div class="nav-container">
+
+    <a routerLink="/" class="logo">
+      BUN<span>O</span>RA<span class="logo-dot">.</span>
+    </a>
+
+    <div class="nav-links" [class.open]="isMenuOpen()">
+      <a routerLink="/" routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         (click)="closeMenu()">Home</a>
+
+      <a routerLink="/menu" routerLinkActive="active"
+         (click)="closeMenu()">Menu</a>
+
+      <a href="#about" (click)="closeMenu()">About</a>
+
+      <a href="#reviews" (click)="closeMenu()">Reviews</a>
+
+      <a href="#contact" (click)="closeMenu()">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="order-btn" routerLink="/menu">
+        Order Now <span>↗</span>
+      </button>
+
+      <button class="mobile-menu"
+              (click)="toggleMenu()"
+              aria-label="Toggle navigation">
+        {{ isMenuOpen() ? '✕' : '☰' }}
+      </button>
+    </div>
+
+  </div>
+</nav>

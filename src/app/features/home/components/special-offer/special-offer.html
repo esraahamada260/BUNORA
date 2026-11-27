@@ -1,0 +1,78 @@
+<section class="offer-section">
+  <div class="offer-container"><div class="offers-heading">
+  <span class="offer-label">🔥 LIMITED TIME OFFERS</span>
+
+  <h2>
+    Big Deals. <span>Bold Flavors.</span>
+  </h2>
+
+  <p>
+    Don't miss out on our exclusive deals. More flavor, more savings!
+  </p>
+</div>
+
+<div class="offers-grid">
+
+  @for (offer of offers; track offer.id) {
+    <article class="offer-card">
+
+      <div class="offer-image">
+
+        @if (offer.imageUrl) {
+          <img
+            [src]="offer.imageUrl"
+            [alt]="offer.title"
+            loading="lazy"
+          >
+        } @else {
+          <div class="offer-image-placeholder">
+            BUNORA
+          </div>
+        }
+
+        @if (getDiscountPercentage(offer) > 0) {
+          <span class="discount-badge">
+            SAVE {{ getDiscountPercentage(offer) }}%
+          </span>
+        }
+
+      </div>
+
+      <div class="offer-card-content">
+
+        <span class="card-eyebrow">SPECIAL DEAL</span>
+
+        <h3>{{ offer.title }}</h3>
+
+        <p>{{ offer.description }}</p>
+
+        <div class="offer-prices">
+
+          <span class="old-price">
+            EGP {{ offer.originalPrice }}
+          </span>
+
+          <strong class="new-price">
+            EGP {{ offer.discountPrice }}
+          </strong>
+
+        </div>
+
+        <a routerLink="/menu" class="offer-btn">
+          Grab This Deal
+          <span>↗</span>
+        </a>
+
+        <span class="offer-validity">
+          Valid until {{ offer.endDate }}
+        </span>
+
+      </div>
+
+    </article>
+  }
+
+</div>
+
+  </div>
+</section>

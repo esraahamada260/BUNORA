@@ -1,0 +1,78 @@
+<main class="login-page">
+
+  <div class="login-decoration decoration-one"></div>
+  <div class="login-decoration decoration-two"></div>
+
+  <section class="login-card">
+
+    <a routerLink="/" class="brand">
+      BUN<span>O</span>RA<span class="logo-dot">.</span>
+    </a>
+
+    <div class="login-icon">✳</div>
+
+    <span class="eyebrow">ADMINISTRATION</span>
+
+    <h1>Welcome <span>Back.</span></h1>
+
+    <p class="login-description">
+      Sign in to manage your restaurant and keep things running smoothly.
+    </p>
+
+    <form (ngSubmit)="handleLogin()">
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="admin@example.com"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      @if (errorMessage()) {
+        <div class="error-message">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        class="login-button"
+        [disabled]="isLoading()"
+      >
+        {{ isLoading() ? 'Signing in...' : 'Sign In to Dashboard' }}
+        @if (!isLoading()) {
+          <span>→</span>
+        }
+      </button>
+
+    </form>
+
+    <div class="login-footer">
+      <span>✳</span>
+      BUNORA ADMIN PORTAL
+    </div>
+
+  </section>
+
+</main>

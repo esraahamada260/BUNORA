@@ -1,0 +1,65 @@
+<section class="why-section">
+  <div class="why-container">
+
+    <div class="why-content">
+
+      <span class="eyebrow">
+        {{ settings?.eyebrow || 'THE BUNORA EXPERIENCE' }}
+      </span>
+
+      <h2>
+        {{ settings?.title || 'Not Just Food.' }}<br>
+        <span>{{ settings?.highlight || "It's An Experience." }}</span>
+      </h2>
+
+      <p class="intro">
+        {{ settings?.description || 'We believe great food brings people together. That is why every detail matters, from the first ingredient to the last delicious bite.' }}
+      </p>
+
+      <div class="features-grid">
+
+        @for (feature of settings?.features?.length ? settings!.features : defaultFeatures; track $index) {
+
+          <div class="feature-item">
+
+            <div class="feature-icon">
+              {{ feature.icon }}
+            </div>
+
+            <div>
+              <h3>{{ feature.title }}</h3>
+              <p>{{ feature.description }}</p>
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+      <a routerLink="/menu" class="explore-btn">
+        Explore Our Menu <span>↗</span>
+      </a>
+
+    </div>
+
+    <div class="why-visual">
+
+      <div class="image-frame">
+        <img
+          [src]="settings?.imageUrl || 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=1000'"
+          alt="Delicious BUNORA burger"
+        >
+      </div>
+
+      <div class="experience-badge">
+        <strong>100%</strong>
+        <span>Good Vibes<br>Good Food</span>
+      </div>
+
+      <div class="orange-decoration"></div>
+
+    </div>
+
+  </div>
+</section>

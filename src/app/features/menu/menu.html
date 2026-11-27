@@ -1,0 +1,189 @@
+<section class="menu-page">
+  <!-- Menu Cover -->
+  <header class="menu-cover">
+    <div class="cover-top">
+      <span>EST. 2026</span>
+      <span>FRESH FOOD · BOLD FLAVORS</span>
+    </div>
+
+    <div class="cover-content">
+      <span class="cover-eyebrow">WELCOME TO</span>
+
+      <h1>BUN<span>O</span>RA</h1>
+
+      <div class="cover-divider">
+        <span></span>
+        <span class="divider-star">✳</span>
+        <span></span>
+      </div>
+
+      <h2>OUR MENU</h2>
+      <p>Big Cravings. Bold Flavors.</p>
+    </div>
+
+    <div class="cover-bottom">
+      <span>MADE WITH LOVE</span>
+      <span>ENJOY EVERY BITE</span>
+    </div>
+  </header>
+
+  <!-- Menu Introduction -->
+  <section class="menu-intro">
+    <span class="intro-label"> A LITTLE SOMETHING FOR EVERY CRAVING </span>
+
+    <h2>Discover Our <span>Flavors.</span></h2>
+
+    <p>
+      Fresh ingredients, delicious combinations, and bold flavors. Find your next favorite meal.
+    </p>
+  </section>
+
+  <!-- Category Quick Navigation -->
+  @if (categories.length > 0) {
+    <nav class="menu-navigation" aria-label="Menu categories">
+      <button
+        type="button"
+        [class.active]="selectedCategoryId() === null"
+        (click)="selectCategory(null)"
+      >
+        All Items
+      </button>
+
+      @for (category of categories; track category.id) {
+        <button
+          type="button"
+          [class.active]="selectedCategoryId() === category.id"
+          (click)="selectCategory(category.id)"
+        >
+          {{ category.name }}
+
+          <span>↗</span>
+        </button>
+      }
+    </nav>
+  }
+
+  <!-- Menu Content -->
+  <main class="printed-menu">
+    @if (isLoading()) {
+      <div class="menu-loading">
+        <span class="loading-icon">✳</span>
+        <p>Preparing something delicious...</p>
+      </div>
+    } @else if (categories.length > 0) {
+      <div class="menu-columns">
+        @for (category of categories; track category.id; let i = $index) {
+          @if (selectedCategoryId() === null || selectedCategoryId() === category.id) {
+            <section class="menu-category" [id]="'category-' + category.id">
+              <!-- Category Heading -->
+              <div class="category-heading">
+                <span class="category-index">
+                  {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}
+                </span>
+
+                <h2>{{ category.name }}</h2>
+
+                <span class="category-decoration">✳</span>
+              </div>
+
+              <!-- Category Products -->
+              <div class="category-products">
+                @for (product of getProductsByCategory(category.id); track product.id) {
+                  <article
+                    class="menu-item"
+                    role="button"
+                    tabindex="0"
+                    (click)="openProduct(product)"
+                    (keydown.enter)="openProduct(product)"
+                    (keydown.space)="$event.preventDefault(); openProduct(product)"
+                  >
+                    @if (product.imageUrl) {
+                      <div class="item-image">
+                        <img [src]="product.imageUrl" [alt]="product.name" loading="lazy" />
+                      </div>
+                    }
+
+                    <div class="item-content">
+                      <div class="item-title-row">
+                        <h3>{{ product.name }}</h3>
+
+                        <span class="item-dots"></span>
+
+                        <span class="item-price">
+                          {{ product.price }}
+                          <small>EGP</small>
+                        </span>
+                      </div>
+
+                      <p>{{ product.description }}</p>
+                    </div>
+                  </article>
+                }
+
+                <!-- Empty Category -->
+                @if (getProductsByCategory(category.id).length === 0) {
+                  <p class="category-empty">Delicious items coming soon...</p>
+                }
+              </div>
+
+              <div class="category-bottom-line"></div>
+            </section>
+          }
+        }
+      </div>
+    }
+
+    <!-- No Categories -->
+    @else {
+      <div class="menu-empty">
+        <span>✳</span>
+
+        <h3>Our menu is getting ready!</h3>
+
+        <p>Check back soon for something delicious.</p>
+      </div>
+    }
+  </main>
+
+  <!-- Product Details Modal -->
+  @if (selectedProduct(); as product) {
+    <div class="product-modal-overlay" (click)="closeProduct()">
+      <div
+        class="product-modal"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="product.name"
+        (click)="$event.stopPropagation()"
+      >
+        <button class="modal-close" type="button" aria-label="Close" (click)="closeProduct()">
+          ×
+        </button>
+
+        <div class="modal-image">
+          @if (product.imageUrl) {
+            <img [src]="product.imageUrl" [alt]="product.name" />
+          } @else {
+            <div class="modal-image-placeholder">✳</div>
+          }
+        </div>
+
+        <div class="modal-content">
+          <span class="modal-eyebrow"> BUNORA SPECIAL </span>
+
+          <h2>{{ product.name }}</h2>
+
+          <p class="modal-description">
+            {{ product.description }}
+          </p>
+
+          <div class="modal-price">
+            {{ product.price }}
+            <small>EGP</small>
+          </div>
+
+          <span class="modal-note"> Freshly prepared with love ✳ </span>
+        </div>
+      </div>
+    </div>
+  }
+</section>

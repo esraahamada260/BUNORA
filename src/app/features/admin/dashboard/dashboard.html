@@ -1,0 +1,132 @@
+<section class="dashboard-page">
+
+  <div class="page-heading">
+    <div>
+      <span class="page-eyebrow">YOUR RESTAURANT AT A GLANCE</span>
+      <h1>Dashboard <span>Overview.</span></h1>
+      <p>Here's what's happening with your restaurant today.</p>
+    </div>
+
+    <div class="date-badge">
+      ✳ BUNORA ADMIN
+    </div>
+  </div>
+
+
+  <!-- Statistics -->
+
+  <div class="stats-grid">
+
+    <article class="stat-card">
+      <div class="stat-top">
+        <span>Total Products</span>
+        <span class="stat-icon orange">◫</span>
+      </div>
+      <h2>{{ totalProducts() ?? '--' }}</h2>
+      <p>Products in your menu</p>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-top">
+        <span>Categories</span>
+        <span class="stat-icon brown">▤</span>
+      </div>
+      <h2>{{ totalCategories() ?? '--' }}</h2>
+      <p>Menu categories</p>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-top">
+        <span>Available Items</span>
+        <span class="stat-icon green">✓</span>
+      </div>
+      <h2>{{ availableProducts() ?? '--' }}</h2>
+      <p>Currently available products</p>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-top">
+        <span>Active Offers</span>
+        <span class="stat-icon yellow">%</span>
+      </div>
+      <h2>--</h2>
+      <p>Running promotions</p>
+    </article>
+
+  </div>
+
+
+  <!-- Welcome Card -->
+
+  <div class="welcome-card">
+
+    <div class="welcome-content">
+      <span>WELCOME TO YOUR CONTROL CENTER</span>
+
+      <h2>Make your restaurant<br>stand out.</h2>
+
+      <p>
+        Manage your menu, update your homepage,
+        and keep everything fresh and delicious.
+      </p>
+    </div>
+
+    <div class="welcome-decoration">
+      <span>✳</span>
+      <strong>B</strong>
+    </div>
+
+  </div>
+
+
+  <!-- Quick Actions -->
+
+  <div class="section-heading">
+    <div>
+      <span>GET THINGS DONE</span>
+      <h2>Quick Actions</h2>
+    </div>
+  </div>
+
+<!-- Quick Actions -->
+
+<div class="section-heading">
+  <div>
+    <span>GET THINGS DONE</span>
+    <h2>Quick Actions</h2>
+  </div>
+</div>
+
+<div class="quick-actions">
+
+  <a class="action-card" routerLink="/admin/products">
+    <span class="action-icon">＋</span>
+    <h3>Manage Products</h3>
+    <p>Add, edit and organize your menu items.</p>
+    <span class="action-link">Manage Products →</span>
+  </a>
+
+  <a class="action-card" routerLink="/admin/categories">
+    <span class="action-icon">▤</span>
+    <h3>Manage Categories</h3>
+    <p>Organize your menu categories.</p>
+    <span class="action-link">Manage Categories →</span>
+  </a>
+
+  <a class="action-card" routerLink="/admin/homepage">
+    <span class="action-icon">⌘</span>
+    <h3>Edit Homepage</h3>
+    <p>Customize your website content.</p>
+    <span class="action-link">Edit Homepage →</span>
+  </a>
+
+  <a class="action-card" routerLink="/admin/offers">
+    <span class="action-icon">%</span>
+    <h3>Manage Offers</h3>
+    <p>Create and manage special promotions.</p>
+    <span class="action-link">Manage Offers →</span>
+  </a>
+
+</div>
+
+</section>

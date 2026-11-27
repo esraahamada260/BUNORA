@@ -1,0 +1,272 @@
+<div class="categories-page">
+
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">BUNORA MANAGEMENT</span>
+      <h1>Categories</h1>
+      <p>Organize and manage your restaurant menu categories.</p>
+    </div>
+
+    <button class="add-category-btn" (click)="openAddModal()">
+      <span>+</span>
+      Add New Category
+    </button>
+  </div>
+
+  @if (message) {
+    <div class="alert success-alert">{{ message }}</div>
+  }
+
+  @if (errorMessage) {
+    <div class="alert error-alert">{{ errorMessage }}</div>
+  }
+
+  <div class="categories-stats">
+
+    <div class="stat-card">
+      <span>Total Categories</span>
+      <strong>{{ categories.length }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Active</span>
+      <strong>{{ activeCount }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Inactive</span>
+      <strong>{{ inactiveCount }}</strong>
+    </div>
+
+  </div>
+
+  <div class="categories-container">
+
+    <div class="categories-toolbar">
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="text"
+          placeholder="Search categories..."
+          [(ngModel)]="searchTerm">
+      </div>
+
+      <select [(ngModel)]="selectedStatus">
+        <option value="all">All Status</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+      </select>
+
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+        <thead>
+          <tr>
+            <th>CATEGORY</th>
+            <th>SLUG</th>
+            <th>SORT ORDER</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (category of filteredCategories; track category.id) {
+            <tr>
+
+              <td>
+                <div class="category-info">
+                  @if (category.imageUrl) {
+<img
+class="category-image"
+[src]="category.imageUrl"
+[alt]="category.name"
+>
+} @else {
+  <div class="category-icon">B</div>
+}
+                  <strong>{{ category.name }}</strong>
+                </div>
+              </td>
+
+              <td>
+                <span class="category-slug">{{ category.slug }}</span>
+              </td>
+
+              <td>
+                <span class="sort-order">{{ category.sortOrder }}</span>
+              </td>
+
+              <td>
+                <button
+                  type="button"
+                  class="status-badge"
+                  [class.active]="category.isActive"
+                  [class.inactive]="!category.isActive"
+                  (click)="toggleStatus(category)">
+                  {{ category.isActive ? 'Active' : 'Inactive' }}
+                </button>
+              </td>
+
+              <td>
+                <div class="action-buttons">
+
+                  <button
+                    type="button"
+                    class="edit-btn"
+                    (click)="openEditModal(category)">
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    class="delete-btn"
+                    (click)="deleteCategory(category)">
+                    Delete
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5">
+                <div class="empty-state">
+                  <span>▤</span>
+                  <h3>No categories found</h3>
+                  <p>Try changing your search or add a new category.</p>
+                </div>
+              </td>
+            </tr>
+          }
+
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="table-footer">
+      Showing {{ filteredCategories.length }} of {{ categories.length }} categories
+    </div>
+
+  </div>
+
+  @if (isModalOpen) {
+
+    <div class="modal-overlay" (click)="closeModal()">
+
+      <div class="category-modal" (click)="$event.stopPropagation()">
+
+        <div class="modal-header">
+          <div>
+            <span>BUNORA MENU</span>
+            <h2>{{ isEditing ? 'Edit Category' : 'Add New Category' }}</h2>
+          </div>
+
+          <button
+            type="button"
+            class="close-btn"
+            (click)="closeModal()">
+            ×
+          </button>
+        </div>
+
+        <form (ngSubmit)="saveCategory()">
+
+          <label>
+            Category Name *
+            <input
+              type="text"
+              name="name"
+              [(ngModel)]="form.name"
+              placeholder="e.g. Pizza"
+              required>
+          </label>
+
+          <label>
+            Category Slug
+            <input
+              type="text"
+              name="slug"
+              [(ngModel)]="form.slug"
+              placeholder="e.g. pizza">
+            <small>Leave empty to generate automatically from the category name.</small>
+          </label>
+
+          <div class="image-upload-field">
+  <label>Category Image</label>  <label class="upload-btn">
+    <input
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+      (change)="onImageSelected($event)"
+      [disabled]="isUploadingImage"
+      hidden
+    >{{ isUploadingImage ? 'Uploading Image...' : 'Choose Image' }}
+
+
+  </label>  @if (imageUploadMessage) {
+<p class="upload-success">{{ imageUploadMessage }}</p>
+}
+
+  @if (form.imageUrl) {
+<div class="image-preview">
+<img [src]="form.imageUrl" alt="Category preview">
+</div>
+}
+</div>
+
+          <label>
+            Sort Order
+            <input
+              type="number"
+              name="sortOrder"
+              [(ngModel)]="form.sortOrder"
+              min="0">
+            <small>Controls the display order of categories.</small>
+          </label>
+
+          <label class="availability-option">
+            <input
+              type="checkbox"
+              name="isActive"
+              [(ngModel)]="form.isActive">
+            <span>Category is active and visible to customers</span>
+          </label>
+
+          @if (errorMessage) {
+            <div class="alert error-alert">{{ errorMessage }}</div>
+          }
+
+          <div class="modal-actions">
+
+            <button
+              type="button"
+              class="cancel-btn"
+              (click)="closeModal()"
+              [disabled]="isSaving">
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="save-btn"
+              [disabled]="isSaving">
+              {{ isSaving ? 'Saving...' : (isEditing ? 'Save Changes' : 'Add Category') }}
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

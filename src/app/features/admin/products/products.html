@@ -1,0 +1,265 @@
+<div class="products-page">  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">BUNORA MANAGEMENT</span>
+      <h1>Products</h1>
+      <p>Manage your restaurant menu and products.</p>
+    </div><button class="add-product-btn" (click)="openAddModal()">
+  <span>＋</span> Add New Product
+</button>
+
+
+  </div>  @if (message) {
+<div class="alert success-alert">{{ message }}</div>
+}
+
+  @if (errorMessage) {
+<div class="alert error-alert">{{ errorMessage }}</div>
+}
+  <div class="products-stats">
+    <div class="stat-card">
+      <span>Total Products</span>
+      <strong>{{ products.length }}</strong>
+    </div><div class="stat-card">
+  <span>Available</span>
+  <strong>{{ products.filter(p => p.isAvailable).length }}</strong>
+</div>
+
+<div class="stat-card">
+  <span>Unavailable</span>
+  <strong>{{ products.filter(p => !p.isAvailable).length }}</strong>
+</div>
+
+
+  </div>  <div class="products-container"><div class="products-toolbar">
+  <div class="search-box">
+    <span>⌕</span>
+    <input
+      type="text"
+      placeholder="Search products..."
+      [(ngModel)]="searchTerm">
+  </div>
+
+  <select [(ngModel)]="selectedCategory">
+    <option value="all">All Categories</option>
+    @for (category of categories; track category.id) {
+      <option [value]="category.id">{{ category.name }}</option>
+    }
+  </select>
+
+  <select [(ngModel)]="selectedStatus">
+    <option value="all">All Status</option>
+    <option value="available">Available</option>
+    <option value="unavailable">Unavailable</option>
+  </select>
+</div>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>PRODUCT</th>
+        <th>CATEGORY</th>
+        <th>PRICE</th>
+        <th>STATUS</th>
+        <th>ACTIONS</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (product of filteredProducts; track product.id) {
+        <tr>
+          <td>
+            <div class="product-info">
+              @if (product.imageUrl) {
+                <img [src]="product.imageUrl" [alt]="product.name">
+              } @else {
+                <div class="product-placeholder">B</div>
+              }
+
+              <div>
+                <strong>{{ product.name }}</strong>
+                <small>{{ product.description }}</small>
+              </div>
+            </div>
+          </td>
+
+          <td>{{ product.categoryName }}</td>
+
+          <td class="product-price">
+            {{ product.price }} EGP
+          </td>
+
+          <td>
+            <button
+              type="button"
+              class="status-badge"
+              [class.available]="product.isAvailable"
+              [class.unavailable]="!product.isAvailable"
+              (click)="toggleAvailability(product)">
+              {{ product.isAvailable ? 'Available' : 'Unavailable' }}
+            </button>
+          </td>
+
+          <td>
+            <div class="action-buttons">
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="openEditModal(product)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteProduct(product)">
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5">
+            <div class="empty-state">
+              <span>▤</span>
+              <h3>No products found</h3>
+              <p>Try changing your search or add a new product.</p>
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="table-footer">
+  Showing {{ filteredProducts.length }} of {{ products.length }} products
+</div>
+
+  </div>  @if (isModalOpen) {
+<div class="modal-overlay" (click)="closeModal()">
+<div class="product-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <span>BUNORA MENU</span>
+        <h2>{{ isEditing ? 'Edit Product' : 'Add New Product' }}</h2>
+      </div>
+
+      <button type="button" class="close-btn" (click)="closeModal()">×</button>
+    </div>
+
+    <form (ngSubmit)="saveProduct()">
+
+      <label>
+        Product Name *
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="form.name"
+          placeholder="e.g. Classic Beef Burger"
+          required>
+      </label>
+
+      <label>
+        Description *
+        <textarea
+          name="description"
+          [(ngModel)]="form.description"
+          placeholder="Describe your product..."
+          rows="3"
+          required></textarea>
+      </label>
+
+      <div class="form-row">
+        <label>
+          Price (EGP) *
+          <input
+            type="number"
+            name="price"
+            [(ngModel)]="form.price"
+            min="0.01"
+            required>
+        </label>
+
+        <label>
+          Category *
+          <select
+            name="categoryId"
+            [(ngModel)]="form.categoryId"
+            required>
+            <option value="">Select Category</option>
+            @for (category of categories; track category.id) {
+              <option [value]="category.id">{{ category.name }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <div class="image-upload-field">
+  <label>Product Image</label>  <label class="upload-btn">
+    <input
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+      (change)="onImageSelected($event)"
+      [disabled]="isUploadingImage"
+      hidden>{{ isUploadingImage ? 'Uploading Image...' : 'Choose Image' }}
+
+
+  </label>  @if (isUploadingImage) {
+<p class="upload-status">Uploading your image to Cloudinary...</p>
+}
+
+  @if (imageUploadMessage) {
+<p class="upload-success">{{ imageUploadMessage }}</p>
+}
+
+  @if (form.imageUrl) {
+<div class="image-preview">
+<img [src]="form.imageUrl" alt="Product preview">
+</div>
+}
+</div>
+
+      <!-- @if (form.imageUrl) {
+        <div class="image-preview">
+          <img [src]="form.imageUrl" alt="Product preview">
+        </div>
+      } -->
+
+      <label class="availability-option">
+        <input
+          type="checkbox"
+          name="isAvailable"
+          [(ngModel)]="form.isAvailable">
+        <span>Product is available for customers</span>
+      </label>
+
+      @if (errorMessage) {
+        <div class="alert error-alert">{{ errorMessage }}</div>
+      }
+
+      <div class="modal-actions">
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="closeModal()"
+          [disabled]="isSaving">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="save-btn"
+          [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : (isEditing ? 'Save Changes' : 'Add Product') }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+
+  }
+</div>

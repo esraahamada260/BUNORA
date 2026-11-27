@@ -1,0 +1,244 @@
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <div class="hero-container">
+    <div class="hero-content">
+      <span class="hero-badge">
+        <span class="badge-dot"></span>
+        {{ homepageSettings?.hero?.badge || 'FRESHLY MADE. ALWAYS DELICIOUS.' }}
+      </span>
+
+      <h1>
+        {{ homepageSettings?.hero?.title || 'BITE INTO' }}
+        <span>{{ homepageSettings?.hero?.highlight || 'HAPPINESS.' }}</span>
+      </h1>
+
+      <p class="hero-description">
+        {{
+          homepageSettings?.hero?.description ||
+            'Life is too short for boring food. Discover bold flavors, juicy burgers and unforgettable bites made fresh just for you.'
+        }}
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/menu" class="primary-btn">
+          {{ homepageSettings?.hero?.primaryButtonText || 'Explore Menu' }} <span>↗</span>
+        </a>
+
+        <!-- <a href="#about" class="secondary-btn">
+          {{ homepageSettings?.hero?.secondaryButtonText || 'Discover Our Story' }}
+        </a> -->
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <strong>100%</strong>
+          <span>Fresh Ingredients</span>
+        </div>
+
+        <div>
+          <strong>25+</strong>
+          <span>Unique Dishes</span>
+        </div>
+
+        <div>
+          <strong>4.9</strong>
+          <span>Customer Rating</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="orange-circle"></div>
+
+      <span class="floating-text top-text"> TASTE THE MAGIC </span>
+
+      <img
+        [src]="
+          homepageSettings?.hero?.imageUrl ||
+          ''
+        "
+        alt="Delicious BUNORA cheeseburger"
+        class="hero-burger"
+      />
+
+      <div class="price-card">
+        <span>STARTING FROM</span>
+        <strong>120 EGP</strong>
+      </div>
+
+      <div class="floating-star">✳</div>
+    </div>
+  </div>
+
+  <div class="hero-bottom-text">GOOD FOOD. GOOD MOOD. GOOD LIFE.</div>
+</section>
+
+<!-- MARQUEE SECTION -->
+@if (homepageSettings?.marquee?.isVisible !== false) {
+  <section class="marquee-section">
+    <div class="marquee-track">
+      @for (
+        item of homepageSettings?.marquee?.items ?? [
+          'FRESH FOOD',
+          'BOLD FLAVORS',
+          'BIG CRAVINGS',
+          'MADE WITH LOVE',
+        ];
+        track $index
+      ) {
+        <span>{{ item }}</span> ✳
+      }
+    </div>
+  </section>
+}
+
+@if (homepageSettings?.categories?.isVisible !== false) {
+  <app-food-categories [settings]="homepageSettings?.categories"> </app-food-categories>
+}
+
+<!-- ABOUT SECTION -->
+@if (homepageSettings?.about?.isVisible !== false) {
+  <section class="about-section" id="about">
+    <div class="section-label">
+      {{ homepageSettings?.about?.eyebrow || 'WHO WE ARE' }}
+    </div>
+
+    <h2>
+      {{ homepageSettings?.about?.title || 'NOT JUST FOOD.' }}
+      <span>
+        {{ homepageSettings?.about?.highlight || "IT'S AN EXPERIENCE." }}
+      </span>
+    </h2>
+
+    <p>
+      {{
+        homepageSettings?.about?.description ||
+          'At BUNORA, we believe every bite should be an adventure.'
+      }}
+    </p>
+
+    <a routerLink="/menu" class="text-link">
+      {{ homepageSettings?.about?.buttonText || 'Discover Our Menu' }} ↗
+    </a>
+  </section>
+}
+
+<!-- FEATURED SECTION -->
+<section class="featured-section">
+  @if (homepageSettings?.featured?.isVisible !== false) {
+    <div class="section-heading">
+      <div>
+        <span class="section-label">
+          {{ homepageSettings?.featured?.eyebrow || 'OUR FAVORITES' }}
+        </span>
+
+        <h2>
+          {{ homepageSettings?.featured?.title || 'MADE TO' }}
+          <span>{{ homepageSettings?.featured?.highlight || 'CRAVE.' }}</span>
+        </h2>
+      </div>
+
+      <a routerLink="/menu" class="view-all">
+        {{ homepageSettings?.featured?.buttonText || 'View Full Menu' }} ↗
+      </a>
+    </div>
+
+    <div class="featured-grid">
+      @for (product of featuredProducts; track product.id) {
+        <article class="food-card" (click)="openProduct(product)" role="button" tabindex="0">
+          <img
+            [src]="
+              product.imageUrl || 'https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=700'
+            "
+            [alt]="product.name"
+          />
+
+          <div class="food-info">
+            <span>{{ product.categoryName || 'BUNORA FAVORITE' }}</span>
+
+            <h3>{{ product.name }}</h3>
+
+            <p>{{ product.description }}</p>
+
+            <strong>{{ product.price }} EGP</strong>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty-message">No featured products selected yet.</p>
+      }
+    </div>
+  }
+</section>
+
+<!-- Featured Product Details Modal -->
+@if (selectedProduct(); as product) {
+  <div class="product-modal-overlay" (click)="closeProduct()">
+    <div
+      class="product-modal"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="product.name"
+      (click)="$event.stopPropagation()"
+    >
+      <button class="modal-close" type="button" aria-label="Close" (click)="closeProduct()">
+        ×
+      </button>
+
+      <div class="modal-image">
+        @if (product.imageUrl) {
+          <img [src]="product.imageUrl" [alt]="product.name" />
+        } @else {
+          <div class="modal-image-placeholder">✳</div>
+        }
+      </div>
+
+      <div class="modal-content">
+        <span class="modal-eyebrow"> BUNORA SPECIAL </span>
+
+        <h2>{{ product.name }}</h2>
+
+        <p class="modal-description">
+          {{ product.description }}
+        </p>
+
+        <div class="modal-price">
+          {{ product.price }}
+          <small>EGP</small>
+        </div>
+
+        <span class="modal-note"> Freshly prepared with love ✳ </span>
+      </div>
+    </div>
+  </div>
+}
+
+@if (homepageSettings?.whyChoose?.isVisible !== false) {
+  <app-why-choose [settings]="homepageSettings?.whyChoose"> </app-why-choose>
+}
+
+@if (homepageSettings?.specialOffer?.isVisible !== false && activeOffers.length > 0) {
+  <app-special-offer [offers]="activeOffers"> </app-special-offer>
+}
+
+@if (homepageSettings?.reviews?.isVisible !== false) {
+  <app-customer-reviews></app-customer-reviews>
+}
+
+<!-- CTA SECTION -->
+@if (homepageSettings?.cta?.isVisible !== false) {
+  <section class="cta-section">
+    <div class="cta-content">
+      <span>
+        {{ homepageSettings?.cta?.eyebrow || 'YOUR NEXT FAVORITE MEAL IS HERE' }}
+      </span>
+
+      <h2>
+        {{ homepageSettings?.cta?.title || "HUNGRY? LET'S FIX THAT." }}
+      </h2>
+
+      <a routerLink="/menu" class="cta-btn">
+        {{ homepageSettings?.cta?.buttonText || 'Order Your Favorites' }} ↗
+      </a>
+    </div>
+  </section>
+}

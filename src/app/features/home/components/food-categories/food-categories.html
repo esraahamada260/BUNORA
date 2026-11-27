@@ -1,0 +1,40 @@
+<section class="categories-section">
+  <div class="section-heading">
+    <span class="eyebrow">
+      {{ settings?.eyebrow || 'EXPLORE OUR MENU' }}
+    </span>
+
+    <h2>
+      {{ settings?.title || 'What Are You' }}
+      <span>{{ settings?.highlight || 'Craving?' }}</span>
+    </h2>
+
+    <p>
+      {{ settings?.description || 'From juicy burgers to crispy sides, find your next favorite bite.' }}
+    </p>
+  </div>
+
+  <div class="categories-grid">
+    @for (category of categories; track category.id) {
+      <article class="category-card"
+       [routerLink]="['/menu']"
+       [fragment]="'category-' + category.id"
+      >
+        <div class="category-image">
+          <img [src]="category.image" [alt]="category.name">
+          <span class="item-count">{{ category.itemCount }}</span>
+        </div>
+
+        <div class="category-info">
+          <div>
+            <h3>{{ category.name }}</h3>
+            <p>{{ category.description }}</p>
+          </div>
+          <span class="arrow">↗</span>
+        </div>
+      </article>
+
+
+    }
+  </div>
+</section>

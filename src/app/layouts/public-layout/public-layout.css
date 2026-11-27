@@ -1,0 +1,39 @@
+.site-footer {
+  background: #241811;
+  color: #FFF5E8;
+  padding: 55px 6%;
+  text-align: center;
+}
+
+.footer-content h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+}
+
+.footer-content h2 span {
+  color: #F47732;
+}
+
+.footer-content p {
+  color: #E8D5BD;
+  margin-bottom: 25px;
+}
+
+.footer-content small {
+  color: #A99888;
+}
+
+.admin-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: #A99888;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.admin-link:hover {
+  color: #F47732;
+}
