@@ -21,7 +21,7 @@
 
       <div class="hero-actions">
         <a routerLink="/menu" class="primary-btn">
-          {{ homepageSettings?.hero?.primaryButtonText || 'Explore Menu' }} <span>↗</span>
+          {{ homepageSettings?.hero?.primaryButtonText || 'Explore Menu' }} <span>➚</span>
         </a>
 
         <!-- <a href="#about" class="secondary-btn">
@@ -66,7 +66,7 @@
         <strong>120 EGP</strong>
       </div>
 
-      <div class="floating-star">✳</div>
+      <div class="floating-star">❊</div>
     </div>
   </div>
 
@@ -86,7 +86,7 @@
         ];
         track $index
       ) {
-        <span>{{ item }}</span> ✳
+        <span>{{ item }}</span> ❊
       }
     </div>
   </section>
@@ -118,7 +118,7 @@
     </p>
 
     <a routerLink="/menu" class="text-link">
-      {{ homepageSettings?.about?.buttonText || 'Discover Our Menu' }} ↗
+      {{ homepageSettings?.about?.buttonText || 'Discover Our Menu' }} ➚
     </a>
   </section>
 }
@@ -139,7 +139,7 @@
       </div>
 
       <a routerLink="/menu" class="view-all">
-        {{ homepageSettings?.featured?.buttonText || 'View Full Menu' }} ↗
+        {{ homepageSettings?.featured?.buttonText || 'View Full Menu' }} ➚
       </a>
     </div>
 
@@ -188,7 +188,7 @@
         @if (product.imageUrl) {
           <img [src]="product.imageUrl" [alt]="product.name" />
         } @else {
-          <div class="modal-image-placeholder">✳</div>
+          <div class="modal-image-placeholder">❊</div>
         }
       </div>
 
@@ -206,7 +206,7 @@
           <small>EGP</small>
         </div>
 
-        <span class="modal-note"> Freshly prepared with love ✳ </span>
+        <span class="modal-note"> Freshly prepared with love ❊ </span>
       </div>
     </div>
   </div>
@@ -237,7 +237,7 @@
       </h2>
 
       <a routerLink="/menu" class="cta-btn">
-        {{ homepageSettings?.cta?.buttonText || 'Order Your Favorites' }} ↗
+        {{ homepageSettings?.cta?.buttonText || 'Order Your Favorites' }} ➚
       </a>
     </div>
   </section>

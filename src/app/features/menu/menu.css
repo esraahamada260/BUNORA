@@ -27,15 +27,15 @@
 
 .menu-cover::before,
 .menu-cover::after {
-  content: '✳';
+  content: '❊';
   position: absolute;
   color: #f4773220;
-  font-size: 300px;
+  font-size: 400px;
   pointer-events: none;
 }
 
 .menu-cover::before {
-  top: -120px;
+  top: -170px;
   left: -90px;
 }
 
